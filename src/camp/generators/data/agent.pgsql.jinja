@@ -108,10 +108,10 @@ r_data_model_id INTEGER;
 BEGIN
 
 {%- set null_string = 'null' %}
-{%- set description = adm.revisions[-1].description | sql_string %}
+{%- set description = adm.revisions[-1].description %}
 --namespace 
 --{{adm.ns_model_enum}}
-CALL SP__insert_data_model('ADM', {{adm.ns_model_name | sql_string}}, {{adm.ns_model_enum if adm.ns_model_enum is defined else -1}}, {{"'"~adm.ns_org_name~"'" if adm.ns_org_name else null_string }}, {{"'"~adm.latest_revision_date~"'" if adm.latest_revision_date else null_string}} , {{"'"~description~"'" if adm.revisions[-1].description else null_string}}, r_data_model_id);
+CALL SP__insert_data_model('ADM', {{adm.ns_model_name | sql_string}}, {{adm.ns_model_enum if adm.ns_model_enum is defined else -1}}, {{"'"~adm.ns_org_name~"'" if adm.ns_org_name else null_string }}, {{"'"~adm.latest_revision_date~"'" if adm.latest_revision_date else null_string}} , {{description | sql_string if description else null_string}}, r_data_model_id);
 
 {%- if adm.ident %}
 {%- for obj in adm.ident %}
